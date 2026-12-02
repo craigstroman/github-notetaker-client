@@ -1,0 +1,17 @@
+@import '../../../common/CSS/pagination.scss';
+
+.repos-container {
+  .header {
+    h4 {
+      text-align: center;
+    }
+  }
+  .repos-list {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    list-style-type: none;
+    .list-item {
+      margin-bottom: 2rem;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.header-container {
+  display: grid;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  h1 {
+    grid-column: 2;
+    text-align: center;
+    grid-row: 1;
+    margin: 0;
+    a {
+      color: #000;
+    }
+  }
+  .right-text {
+    grid-column: 3;
+    justify-self: end;
+    margin-right: 1.5rem;
+    margin-top: 0;
+    grid-row: 1;
+  }
+}

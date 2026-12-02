@@ -1,0 +1,13 @@
+@import '../../../common/CSS/forms.scss';
+.notes-container {
+  width: 100%;
+  .form-note {
+    .form-note-input {
+      @extend .input;
+    }
+    .form-note-button {
+      display: inline-block;
+      @extend .button;
+    }
+  }
+}
