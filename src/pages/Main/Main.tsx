@@ -1,9 +1,9 @@
 import React from 'react';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
+import { ProtectedRoute } from '../../components/ProtectedRoute/ProtectedRoute';
 import Home from '../Home/Home';
 import Profile from '../Profile/Profile';
 import { Login } from '../login/Login';
-import { SearchGitHub } from '../../components/search-github/SearchGitHub';
 import './Main.scss';
 
 const Main: React.FC = () => {
@@ -14,7 +14,12 @@ const Main: React.FC = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/profile/:repo" element={<Profile />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/profile" element={<Profile />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path="/profile/:repo" element={<Profile />} />
+            </Route>
           </Routes>
         </div>
       </BrowserRouter>
