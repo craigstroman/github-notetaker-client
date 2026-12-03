@@ -8,7 +8,7 @@ import { Login } from '../login/Login';
 import './Profile.scss';
 
 const Profile: React.FC = () => {
-  return <div>Profile</div>;
+  return <div>You are now logged in!</div>;
 };
 
 export default Profile;
