@@ -28,11 +28,5 @@ export const Login: React.FC = () => (
         GitHub
       </a>
     </div>
-    <div className="social-login-container">
-      <a className="social-login-button apple-button" href="http://localhost:42222/auth/github">
-        <FontAwesomeIcon icon={faApple} className="facebook-square" />
-        Apple
-      </a>
-    </div>
   </div>
 );
