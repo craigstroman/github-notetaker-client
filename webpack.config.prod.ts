@@ -1,5 +1,6 @@
-const path = require('path');
-const webpack = require('webpack');
+import path from 'path';
+import webpack from 'webpack';
+import Dotenv from 'dotenv-webpack';
 
 const filePath = path.join(__dirname, './public/js/');
 const fileName = 'main.min.js';
@@ -78,6 +79,9 @@ module.exports = {
       'process.env': {
         NODE_ENV: JSON.stringify('production'),
       },
+    }),
+    new Dotenv({
+      path: './.env.production',
     }),
   ],
 };
