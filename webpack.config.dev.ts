@@ -1,7 +1,7 @@
 import path from 'path';
 import webpack from 'webpack';
 import ESLintPlugin from 'eslint-webpack-plugin';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+import Dotenv from 'dotenv';
 
 const ESLintOptions = {
   overrideConfigFile: path.resolve(__dirname, 'src/.eslintrc.ts'),
