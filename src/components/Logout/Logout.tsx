@@ -8,7 +8,7 @@ export const Logout: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
 
-  const API_URL = 'http://localhost:42222';
+  const API_URL = process.env.API_URL || 'http://localhost:42222'; // Fallback to localhost if not set
 
   const handleLogout = async (): Promise<void> => {
     setLoading(true);
