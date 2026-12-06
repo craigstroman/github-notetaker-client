@@ -1,8 +1,8 @@
 import React from 'react';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '../../components/ProtectedRoute/ProtectedRoute';
-import Home from '../Home/Home';
-import Profile from '../Profile/Profile';
+import { Home } from '../Home/Home';
+import { Profile } from '../Profile/Profile';
 import { Login } from '../login/Login';
 import './Main.scss';
 
