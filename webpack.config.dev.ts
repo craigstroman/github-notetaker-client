@@ -1,7 +1,7 @@
 import path from 'path';
 import webpack from 'webpack';
 import ESLintPlugin from 'eslint-webpack-plugin';
-import Dotenv from 'dotenv';
+import Dotenv from 'dotenv-webpack';
 
 const ESLintOptions = {
   overrideConfigFile: path.resolve(__dirname, 'src/.eslintrc.ts'),
@@ -99,5 +99,6 @@ module.exports = {
       sourceMap: true,
       devTool: 'source-map',
     }),
+    new Dotenv(),
   ],
 };
