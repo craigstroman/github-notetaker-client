@@ -63,7 +63,7 @@
     "copyfiles": "^2.4.1",
     "css-loader": "^7.1.2",
     "cuid": "^3.0.0",
-    "dotenv": "^17.2.1",
+    "dotenv-webpack": "^10.0.0",
     "eslint": "^9.32.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^10.1.8",
