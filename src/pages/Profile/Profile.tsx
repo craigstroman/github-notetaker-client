@@ -2,21 +2,11 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Logout } from '../../components/Logout/Logout';
 import { SearchGitHub } from '../../components/search-github/SearchGitHub';
+import { iProfile } from '../../shared/interfaces';
 import './Profile.scss';
 
-interface iUserProfile {
-  id: number;
-  name: string;
-  email: string;
-  provider: string;
-  oauth_id: string;
-  profile_picture: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export const Profile: React.FC = () => {
-  const [user, setUser] = useState<iUserProfile | null>(null);
+  const [user, setUser] = useState<iProfile | null>(null);
   const [notes, setNotes] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
@@ -26,7 +16,7 @@ export const Profile: React.FC = () => {
   useEffect(() => {
     const getUserProfile = async () => {
       try {
-        const response = await axios.get<iUserProfile>(`${API_URL}/api/profile`, {
+        const response = await axios.get<iProfile>(`${API_URL}/api/profile`, {
           withCredentials: true,
         });
 
@@ -49,7 +39,7 @@ export const Profile: React.FC = () => {
 
         setNotes(response.data);
       } catch (error) {
-        setError('Unable to retrieve user notes.');
+        // setError('Unable to retrieve user notes.');
         console.error(error);
       }
     };
