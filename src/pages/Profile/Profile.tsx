@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Logout } from '../../components/Logout/Logout';
+import { SearchGitHub } from '../../components/search-github/SearchGitHub';
 import './Profile.scss';
 
 interface iUserProfile {
@@ -16,6 +17,7 @@ interface iUserProfile {
 
 export const Profile: React.FC = () => {
   const [user, setUser] = useState<iUserProfile | null>(null);
+  const [notes, setNotes] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
@@ -28,8 +30,6 @@ export const Profile: React.FC = () => {
           withCredentials: true,
         });
 
-        console.log('User profile data:', response.data);
-
         setUser(response.data);
       } catch (error) {
         setError('Unable to retrieve user profile.');
@@ -39,7 +39,23 @@ export const Profile: React.FC = () => {
       }
     };
 
+    const getUserNotes = async () => {
+      try {
+        const response = await axios.get<any[]>(`${API_URL}/api/notes`, {
+          withCredentials: true,
+        });
+
+        console.log('notes: ', response.data);
+
+        setNotes(response.data);
+      } catch (error) {
+        setError('Unable to retrieve user notes.');
+        console.error(error);
+      }
+    };
+
     getUserProfile();
+    getUserNotes();
   }, [API_URL]);
 
   if (loading) {
@@ -84,6 +100,19 @@ export const Profile: React.FC = () => {
             </p>
           </div>
         )}
+      </div>
+      <div className="profile-content">
+        <h1>Repos with Notes</h1>
+        {notes.length >= 1 &&
+          notes.map((note) => (
+            <div key={note.id} className="note">
+              <p>{note.content}</p>
+            </div>
+          ))}
+        {notes.length === 0 && <p>No notes found.</p>}
+      </div>
+      <div className="profile-content">
+        <SearchGitHub />
       </div>
       <div className="profile-content">
         <Logout />
