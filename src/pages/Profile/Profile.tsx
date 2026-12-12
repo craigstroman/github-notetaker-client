@@ -35,8 +35,6 @@ export const Profile: React.FC = () => {
           withCredentials: true,
         });
 
-        console.log('notes: ', response.data);
-
         setNotes(response.data);
       } catch (error) {
         // setError('Unable to retrieve user notes.');
