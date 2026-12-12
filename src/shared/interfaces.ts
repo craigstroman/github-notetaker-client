@@ -34,3 +34,15 @@ export interface iProfile {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface iGitHubRepo {
+  id: number;
+  name: string;
+  full_name: string;
+  private: boolean;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  updated_at: string;
+}
