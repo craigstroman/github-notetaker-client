@@ -15,13 +15,9 @@ export const UserRepos: React.FC = () => {
 
   const itemsPerPage: number = 15;
 
-  const offset = currentPage * itemsPerPage;
+  const offset: number = currentPage * itemsPerPage;
 
-  console.log('offset: ', offset);
-
-  const currentItems = reposList.slice(offset, offset + itemsPerPage);
-
-  console.log('currentItems: ', currentItems);
+  const currentItems: iGitHubRepo[] = reposList.slice(offset, offset + itemsPerPage);
 
   const pageCount: number = Math.ceil(reposList.length / itemsPerPage);
 
@@ -42,8 +38,6 @@ export const UserRepos: React.FC = () => {
           },
         });
 
-        console.log('Is array:', Array.isArray(data));
-
         setReposList(data);
       } catch (error) {
         setError('Unable to retrieve user profile.');
@@ -58,10 +52,6 @@ export const UserRepos: React.FC = () => {
     }
   }, [repo]);
 
-  useEffect(() => {
-    console.log('reposList: ', reposList);
-  }, [reposList]);
-
   if (loading) {
     return <div>Loading...</div>;
   }
@@ -74,7 +64,7 @@ export const UserRepos: React.FC = () => {
       <h2>Your Repositories ({reposList ? reposList.length : 0})</h2>
       {reposList ? reposList.length === 0 && <p>No repositories found.</p> : ''}
       <ul className="repos-list">
-        {reposList.map((repo) => (
+        {currentItems.map((repo) => (
           <li key={repo.id} className="list-item">
             <h3>
               <a href={repo.html_url} target="_blank">
