@@ -1,11 +1,24 @@
-.user-profile-container {
-  .header {
-    h4 {
-      text-align: center;
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 20px;
+  .user-profile-container {
+    flex: 1;
+    .header {
+      h4 {
+        text-align: center;
+      }
+    }
+    img {
+      width: 410px;
+      border-radius: 3px;
     }
   }
-  img {
-    width: 410px;
-    border-radius: 3px;
+  .notes-container {
+    flex: 1;
+  }
+  .repos-container {
+    flex-basis: 100%;
   }
 }
