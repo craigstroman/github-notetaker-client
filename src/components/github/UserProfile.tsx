@@ -47,8 +47,6 @@ export const UserProfile: React.FC = () => {
     return <div>No user profile found.</div>;
   }
 
-  console.log('userProfile: ', userProfile);
-
   return (
     <div className="container">
       <div className="user-profile-container">
