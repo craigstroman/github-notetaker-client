@@ -1,6 +1,13 @@
 @import '../../../common/CSS/pagination.scss';
 
 .repos-container {
+  width: 100%;
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
   .header {
     h4 {
       text-align: center;
