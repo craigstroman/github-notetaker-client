@@ -50,37 +50,63 @@ export const UserProfile: React.FC = () => {
   console.log('userProfile: ', userProfile);
 
   return (
-    <div className="user-profile-container">
-      <h2>User Profile</h2>
-      <div className="user-profile">
-        <p>
-          <strong>Name:</strong>
-          <a href={`https://www.github.com/${userProfile.login}`} target="_blank">
-            {userProfile.login}
-          </a>
-        </p>
-        <p>
-          <strong>Bio:</strong> {userProfile.bio}
-        </p>
-        <p>
-          <strong>Location:</strong> {userProfile.location}
-        </p>
-        <p>
-          <strong>Company:</strong> {userProfile.company}
-        </p>
-        <p>
-          <strong>Public Repos:</strong> {userProfile.public_repos}
-        </p>
-        <p>
-          <strong>Followers:</strong> {userProfile.followers}
-        </p>
-        <p>
-          <strong>Following:</strong> {userProfile.following}
-        </p>
+    <div className="container">
+      <div className="user-profile-container">
+        <h2>User Profile</h2>
+        <div className="user-profile">
+          <p>
+            <strong>Name:</strong>
+            <a href={`https://www.github.com/${userProfile.login}`} target="_blank">
+              {userProfile.login}
+            </a>
+          </p>
+          <p>
+            <strong>Bio:</strong> {userProfile.bio}
+          </p>
+          <p>
+            <strong>Location:</strong> {userProfile.location}
+          </p>
+          <p>
+            <strong>Company:</strong> {userProfile.company}
+          </p>
+          <p>
+            <strong>Public Repos:</strong> {userProfile.public_repos}
+          </p>
+          <p>
+            <strong>Followers:</strong>
+            {userProfile.followers >= 1 ? (
+              <span>
+                <a href={`https://github.com/orgs/${userProfile.name}/followers`} target="_blank">
+                  {userProfile.followers}
+                </a>
+              </span>
+            ) : (
+              <span>User does not have any followers.</span>
+            )}
+          </p>
+          <p>
+            <strong>Following:</strong>
+            {userProfile.following >= 1 ? (
+              <span>
+                &nbsp;
+                <a href={`https://github.com/${userProfile.name}?tab=following`} target="_blank">
+                  {userProfile.following}
+                </a>
+              </span>
+            ) : (
+              <span>&nbsp;Not following any users.</span>
+            )}
+          </p>
+        </div>
       </div>
-      <h1>Repos:</h1>
-      <div>
-        <UserRepos />
+      <div className="notes-container">
+        <h1>Notes</h1>
+      </div>
+      <div className="repos-container">
+        <h1>Repos:</h1>
+        <div>
+          <UserRepos />
+        </div>
       </div>
     </div>
   );
