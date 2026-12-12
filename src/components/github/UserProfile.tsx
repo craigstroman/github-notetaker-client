@@ -103,10 +103,16 @@ export const UserProfile: React.FC = () => {
         <h1>Notes</h1>
       </div>
       <div className="repos-container">
-        <h1>Repos:</h1>
-        <div>
-          <UserRepos />
-        </div>
+        {userProfile.public_repos >= 1 ? (
+          <React.Fragment>
+            <h1>Repos:</h1>
+            <div>
+              <UserRepos />
+            </div>
+          </React.Fragment>
+        ) : (
+          <div>User has no repos.</div>
+        )}
       </div>
     </div>
   );
