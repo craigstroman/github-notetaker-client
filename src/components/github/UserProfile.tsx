@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import { iUserProfile } from '../../shared/interfaces';
+import { UserRepos } from './user-repos/UserRepos';
 import './UserProfile.scss';
 
 export const UserProfile: React.FC = () => {
@@ -20,7 +21,6 @@ export const UserProfile: React.FC = () => {
           withCredentials: true,
         });
 
-        console.log('response.data: ', response.data);
         setUserProfile(response.data);
       } catch (error) {
         setError('Unable to retrieve user profile.');
@@ -79,6 +79,9 @@ export const UserProfile: React.FC = () => {
         </p>
       </div>
       <h1>Repos:</h1>
+      <div>
+        <UserRepos />
+      </div>
     </div>
   );
 };
