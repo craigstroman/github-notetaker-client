@@ -14,6 +14,8 @@ export const Logout: React.FC = () => {
     setLoading(true);
     setErrorMessage('');
 
+    localStorage.clear();
+
     try {
       await axios.post(
         `${API_URL}/logout`,
