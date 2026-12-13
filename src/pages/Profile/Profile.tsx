@@ -20,6 +20,8 @@ export const Profile: React.FC = () => {
           withCredentials: true,
         });
 
+        localStorage.setItem('user', JSON.stringify(response.data));
+
         setUser(response.data);
       } catch (error) {
         setError('Unable to retrieve user profile.');
