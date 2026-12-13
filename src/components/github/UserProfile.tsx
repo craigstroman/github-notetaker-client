@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import { iUserProfile } from '../../shared/interfaces';
 import { UserRepos } from './user-repos/UserRepos';
+import { AddNotes } from '../notes/AddNotes/AddNotes';
 import './UserProfile.scss';
 
 export const UserProfile: React.FC = () => {
@@ -99,6 +100,9 @@ export const UserProfile: React.FC = () => {
       </div>
       <div className="notes-container">
         <h1>Notes</h1>
+        <div className="add-notes-container">
+          <AddNotes />
+        </div>
       </div>
       <div className="repos-container">
         {userProfile.public_repos >= 1 ? (
