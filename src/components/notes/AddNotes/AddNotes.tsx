@@ -5,11 +5,18 @@ import { iProfile } from '../../../shared/interfaces';
 import './AddNotes.scss';
 
 export const AddNotes: React.FC = () => {
+  // TODO: Change this to just clearing the form on a successful submit instead of hiding form, look at ChatGPT question for instructions
   const { repo } = useParams<{ repo: string }>();
+  const { notes } = useParams<{ notes: string }>();
   const [user, setUser] = useState<iProfile | null>(null);
   const [note, setNote] = useState<string>('');
   const [error, setError] = useState<string>('');
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const API_URL = process.env.API_URL;
+
+  if (notes) {
+    setIsSubmitted(false);
+  }
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,7 +50,10 @@ export const AddNotes: React.FC = () => {
         },
       );
 
-      console.log('response: ', response);
+      if (response) {
+        setNote('');
+        formInput.value = '';
+      }
     } catch (error) {
       console.log('There was an error saving the note.');
       console.log('error: ', error);
