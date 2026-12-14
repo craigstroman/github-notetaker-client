@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Logout } from '../../components/Logout/Logout';
 import { SearchGitHub } from '../../components/search-github/SearchGitHub';
+import { NotesList } from '../../components/notes/NotesList/NotesList';
 import { iProfile } from '../../shared/interfaces';
 import './Profile.scss';
 
@@ -31,21 +32,7 @@ export const Profile: React.FC = () => {
       }
     };
 
-    const getUserNotes = async () => {
-      try {
-        const response = await axios.get<any[]>(`${API_URL}/api/notes`, {
-          withCredentials: true,
-        });
-
-        setNotes(response.data);
-      } catch (error) {
-        // setError('Unable to retrieve user notes.');
-        console.error(error);
-      }
-    };
-
     getUserProfile();
-    getUserNotes();
   }, [API_URL]);
 
   if (loading) {
@@ -93,13 +80,7 @@ export const Profile: React.FC = () => {
       </div>
       <div className="profile-content">
         <h1>Repos with Notes</h1>
-        {notes.length >= 1 &&
-          notes.map((note) => (
-            <div key={note.id} className="note">
-              <p>{note.content}</p>
-            </div>
-          ))}
-        {notes.length === 0 && <p>No notes found.</p>}
+        <NotesList />
       </div>
       <div className="profile-content">
         <SearchGitHub />
