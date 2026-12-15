@@ -1,9 +1,9 @@
 .header-container {
-  display: grid;
-  display: grid;
+  display: flex;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
   width: 100%;
+  justify-self: start;
+  text-align: left;
   h1 {
     grid-column: 2;
     text-align: center;
