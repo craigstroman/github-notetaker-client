@@ -5,6 +5,7 @@ import { iUserProfile } from '../../shared/interfaces';
 import { UserRepos } from './user-repos/UserRepos';
 import { AddNotes } from '../notes/AddNotes/AddNotes';
 import { NotesList } from '../notes/NotesList/NotesList';
+import { Header } from '../Header/Header';
 import './UserProfile.scss';
 
 export const UserProfile: React.FC = () => {
@@ -51,6 +52,7 @@ export const UserProfile: React.FC = () => {
 
   return (
     <div className="container">
+      <Header />
       <div className="user-profile-container">
         <h2>User Profile</h2>
         <div className="user-profile">
