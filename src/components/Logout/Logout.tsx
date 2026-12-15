@@ -25,7 +25,7 @@ export const Logout: React.FC = () => {
         },
       );
 
-      navigate('/login', { replace: true });
+      navigate('/', { replace: true });
     } catch (error) {
       console.error('Logout error:', error);
       setErrorMessage('Unable to log out. Please try again.');
