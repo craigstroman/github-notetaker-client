@@ -1,0 +1,11 @@
+.notes-content {
+  .notes-list {
+    list-style: none;
+    .note-item {
+      margin-bottom: 1.5rem;
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+}
