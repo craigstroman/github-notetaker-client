@@ -46,3 +46,12 @@ export interface iGitHubRepo {
   stargazers_count: number;
   updated_at: string;
 }
+
+export interface iNotes {
+  id: number;
+  repo: string;
+  creatorId: number;
+  text: string;
+  createdAt: string;
+  updatedAt: string;
+}
