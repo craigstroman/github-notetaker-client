@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { iUserProfile } from '../../shared/interfaces';
 import { UserRepos } from './user-repos/UserRepos';
 import { AddNotes } from '../notes/AddNotes/AddNotes';
+import { NotesList } from '../notes/NotesList/NotesList';
 import './UserProfile.scss';
 
 export const UserProfile: React.FC = () => {
@@ -102,6 +103,9 @@ export const UserProfile: React.FC = () => {
         <h1>Notes</h1>
         <div className="add-notes-container">
           <AddNotes />
+        </div>
+        <div className="notes-container">
+          <NotesList />
         </div>
       </div>
       <div className="repos-container">
