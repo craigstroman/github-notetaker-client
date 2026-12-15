@@ -1,3 +1,5 @@
+@import '../../shared/scss/variables';
+
 .profile-container {
   display: flex;
   flex-direction: column;
@@ -9,5 +11,21 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+  }
+
+  @media (max-width: $laptop) {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  @media (max-width: $tablet) {
+    .profile-content {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    gap: 10px;
+    padding: 10px;
   }
 }
