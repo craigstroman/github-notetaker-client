@@ -4,6 +4,7 @@ import { Logout } from '../../components/Logout/Logout';
 import { SearchGitHub } from '../../components/search-github/SearchGitHub';
 import { ReposWithNotes } from '../../components/notes/ReposWithNotes/ReposWithNotes';
 import { iProfile } from '../../shared/interfaces';
+import { Header } from '../../components/Header/Header';
 import './Profile.scss';
 
 export const Profile: React.FC = () => {
@@ -44,6 +45,7 @@ export const Profile: React.FC = () => {
 
   return (
     <div className="profile-container">
+      <Header />
       <div className="profile-content">
         <h2>User Profile</h2>
         <div className="profile-content">You are now logged in!</div>
