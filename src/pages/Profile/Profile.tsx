@@ -2,13 +2,12 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Logout } from '../../components/Logout/Logout';
 import { SearchGitHub } from '../../components/search-github/SearchGitHub';
-import { NotesList } from '../../components/notes/NotesList/NotesList';
+import { ReposWithNotes } from '../../components/notes/ReposWithNotes/ReposWithNotes';
 import { iProfile } from '../../shared/interfaces';
 import './Profile.scss';
 
 export const Profile: React.FC = () => {
   const [user, setUser] = useState<iProfile | null>(null);
-  const [notes, setNotes] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
@@ -80,7 +79,7 @@ export const Profile: React.FC = () => {
       </div>
       <div className="profile-content">
         <h1>Repos with Notes</h1>
-        <NotesList />
+        <ReposWithNotes />
       </div>
       <div className="profile-content">
         <SearchGitHub />
