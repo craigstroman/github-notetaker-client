@@ -60,6 +60,10 @@ export const UserProfile: React.FC = () => {
     setNotesList((prevNotes) => [newNote, ...(prevNotes ?? [])]);
   };
 
+  const handleNoteDeleted = (noteId: number) => {
+    setNotesList((prev) => (prev ?? []).filter((note) => note.id !== noteId));
+  };
+
   if (loading) {
     return <div>Loading...</div>;
   }
@@ -130,7 +134,7 @@ export const UserProfile: React.FC = () => {
         </div>
         <div className="notes-container">
           {notesList && notesList.length >= 1 ? (
-            <NotesList notesList={notesList} />
+            <NotesList notesList={notesList} onNoteDeleted={handleNoteDeleted} />
           ) : (
             <h3>Repo has no notes.</h3>
           )}
