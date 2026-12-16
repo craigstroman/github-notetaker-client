@@ -55,3 +55,11 @@ export interface iNotes {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface iNotesListProps {
+  notesList: iNotes[] | undefined;
+}
+
+export interface iAddNotesProps {
+  onNoteAdded: (note: iNotes) => void;
+}
