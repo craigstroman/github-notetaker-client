@@ -129,7 +129,11 @@ export const UserProfile: React.FC = () => {
           <AddNotes onNoteAdded={handleNoteAdded} />
         </div>
         <div className="notes-container">
-          <NotesList notesList={notesList} />
+          {notesList && notesList.length >= 1 ? (
+            <NotesList notesList={notesList} />
+          ) : (
+            <h3>Repo has no notes.</h3>
+          )}
         </div>
       </div>
       <div className="repos-container">
