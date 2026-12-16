@@ -58,6 +58,7 @@ export interface iNotes {
 
 export interface iNotesListProps {
   notesList: iNotes[] | undefined;
+  onNoteDeleted: (noteId: number) => void;
 }
 
 export interface iAddNotesProps {
