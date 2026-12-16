@@ -1,22 +1,15 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { iProfile } from '../../../shared/interfaces';
+import { iProfile, iAddNotesProps } from '../../../shared/interfaces';
 import './AddNotes.scss';
 
-export const AddNotes: React.FC = () => {
-  // TODO: Change this to just clearing the form on a successful submit instead of hiding form, look at ChatGPT question for instructions
+export const AddNotes: React.FC<iAddNotesProps> = ({ onNoteAdded }) => {
   const { repo } = useParams<{ repo: string }>();
-  const { notes } = useParams<{ notes: string }>();
   const [user, setUser] = useState<iProfile | null>(null);
   const [note, setNote] = useState<string>('');
   const [error, setError] = useState<string>('');
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const API_URL = process.env.API_URL;
-
-  if (notes) {
-    setIsSubmitted(false);
-  }
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -51,6 +44,7 @@ export const AddNotes: React.FC = () => {
       );
 
       if (response) {
+        onNoteAdded(response.data);
         setNote('');
         formInput.value = '';
       }
@@ -62,21 +56,23 @@ export const AddNotes: React.FC = () => {
   };
 
   return (
-    <div className="add-notes-content">
-      <h3>Add Notes</h3>
-      {error && <div className="error-message">{error}</div>}
-      <form onSubmit={handleSubmit} className="input-container">
-        <input
-          type="text"
-          className={`add-notes-input form-control ${error ? 'is-invalid' : ''}`}
-          placeholder="Add a new note"
-          aria-label="Add note input"
-          onChange={(e) => setNote(e.target.value)}
-        />
-        <button type="submit" className="btn btn-primary">
-          Save Note
-        </button>
-      </form>
-    </div>
+    <React.Fragment>
+      <div className="add-notes-content">
+        <h3>Add Notes</h3>
+        {error && <div className="error-message">{error}</div>}
+        <form onSubmit={handleSubmit} className="input-container">
+          <input
+            type="text"
+            className={`add-notes-input form-control ${error ? 'is-invalid' : ''}`}
+            placeholder="Add a new note"
+            aria-label="Add note input"
+            onChange={(e) => setNote(e.target.value)}
+          />
+          <button type="submit" className="btn btn-primary">
+            Save Note
+          </button>
+        </form>
+      </div>
+    </React.Fragment>
   );
 };
