@@ -3,7 +3,7 @@ import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '../../components/ProtectedRoute/ProtectedRoute';
 import { Home } from '../Home/Home';
 import { Profile } from '../Profile/Profile';
-import { UserProfile } from '../../components/github/UserProfile';
+import { UserProfile } from '../UserProfile/UserProfile';
 import { Login } from '../login/Login';
 import './Main.scss';
 
