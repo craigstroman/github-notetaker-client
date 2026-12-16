@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
-import { iUserProfile } from '../../shared/interfaces';
+import { iUserProfile, iNotes } from '../../shared/interfaces';
 import { UserRepos } from '../../components/github/user-repos/UserRepos';
 import { AddNotes } from '../../components/notes/AddNotes/AddNotes';
 import { NotesList } from '../../components/notes/NotesList/NotesList';
@@ -10,7 +10,7 @@ import './UserProfile.scss';
 
 export const UserProfile: React.FC = () => {
   const { repo } = useParams<{ repo: string }>();
-
+  const [notesList, setNotesList] = useState<iNotes[]>();
   const [userProfile, setUserProfile] = useState<iUserProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
@@ -18,25 +18,47 @@ export const UserProfile: React.FC = () => {
   const API_URL = process.env.API_URL;
 
   useEffect(() => {
-    const fetchUserProfile = async () => {
-      try {
-        const response = await axios.get<iUserProfile>(`${API_URL}/api/github/profile/${repo}`, {
-          withCredentials: true,
-        });
+    const controller = new AbortController();
 
-        setUserProfile(response.data);
+    const fetchUserData = async () => {
+      setLoading(true);
+      setError('');
+
+      try {
+        const [profileResponse, notesResponse] = await Promise.all([
+          axios.get<iUserProfile>(`${API_URL}/api/github/profile/${repo}`, {
+            withCredentials: true,
+            signal: controller.signal,
+          }),
+
+          axios.get<iNotes[]>(`${API_URL}/api/notes`, {
+            withCredentials: true,
+            signal: controller.signal,
+          }),
+        ]);
+
+        if (!controller.signal.aborted) {
+          setUserProfile(profileResponse.data);
+          setNotesList(notesResponse.data);
+        }
       } catch (error) {
-        setError('Unable to retrieve user profile.');
-        console.error(error);
+        if (!controller.signal.aborted) {
+          setError('Unable to retrieve user data.');
+          console.error(error);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
-    if (repo) {
-      fetchUserProfile();
-    }
-  }, [repo]);
+    fetchUserData();
+  }, [repo, API_URL]);
+
+  const handleNoteAdded = (newNote: iNotes) => {
+    setNotesList((prevNotes) => [newNote, ...(prevNotes ?? [])]);
+  };
 
   if (loading) {
     return <div>Loading...</div>;
@@ -104,10 +126,10 @@ export const UserProfile: React.FC = () => {
       <div className="notes-container">
         <h1>Notes</h1>
         <div className="add-notes-container">
-          <AddNotes />
+          <AddNotes onNoteAdded={handleNoteAdded} />
         </div>
         <div className="notes-container">
-          <NotesList />
+          <NotesList notesList={notesList} />
         </div>
       </div>
       <div className="repos-container">
