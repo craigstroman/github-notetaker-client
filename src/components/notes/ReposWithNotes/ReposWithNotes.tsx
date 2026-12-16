@@ -35,13 +35,12 @@ export const ReposWithNotes: React.FC = () => {
   if (error) {
     return <div>{error}</div>;
   }
-
   return (
     <div className="notes-content">
       <ul className="notes-list">
         {notesList &&
-          notesList.map((note) => (
-            <li className="note-item">
+          notesList.map((note, index) => (
+            <li className="note-item" key={`${note.repo}-${index}`}>
               <a href={`/profile/${note.repo}`}>{note.repo}</a>
             </li>
           ))}
