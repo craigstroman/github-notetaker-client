@@ -57,7 +57,7 @@ export const UserProfile: React.FC = () => {
   }, [repo, API_URL]);
 
   const handleNoteAdded = (newNote: iNotes) => {
-    setNotesList((prevNotes) => [newNote, ...(prevNotes ?? [])]);
+    setNotesList((prevNotes) => [...(prevNotes ?? []), newNote]);
   };
 
   const handleNoteDeleted = (noteId: number) => {
