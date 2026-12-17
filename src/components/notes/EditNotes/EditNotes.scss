@@ -1,0 +1,13 @@
+@import '../../../shared/scss/forms';
+
+.edit-notes-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .btn {
+    &:first-child {
+      margin-right: 1.5rem;
+    }
+  }
+}
