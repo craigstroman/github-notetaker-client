@@ -64,6 +64,10 @@ export const UserProfile: React.FC = () => {
     setNotesList((prev) => (prev ?? []).filter((note) => note.id !== noteId));
   };
 
+  const handleNoteUpdated = (updatedNote: iNotes) => {
+    setNotesList((prev) => (prev ?? []).map((note) => (note.id === updatedNote.id ? updatedNote : note)));
+  };
+
   if (loading) {
     return <div>Loading...</div>;
   }
@@ -134,7 +138,11 @@ export const UserProfile: React.FC = () => {
         </div>
         <div className="notes-container">
           {notesList && notesList.length >= 1 ? (
-            <NotesList notesList={notesList} onNoteDeleted={handleNoteDeleted} />
+            <NotesList
+              notesList={notesList}
+              onNoteDeleted={handleNoteDeleted}
+              onNoteUpdated={handleNoteUpdated}
+            />
           ) : (
             <h3>Repo has no notes.</h3>
           )}
