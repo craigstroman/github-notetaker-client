@@ -31,6 +31,12 @@
         overflow-wrap: anywhere;
       }
 
+      .edit-note-icon {
+        flex-shrink: 0;
+        cursor: pointer;
+        color: #000;
+      }
+
       .delete-note-icon {
         flex-shrink: 0;
         cursor: pointer;
