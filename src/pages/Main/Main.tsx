@@ -5,6 +5,7 @@ import { Home } from '../Home/Home';
 import { Profile } from '../Profile/Profile';
 import { UserProfile } from '../UserProfile/UserProfile';
 import { Login } from '../login/Login';
+import { Account } from '../Account/Account';
 import './Main.scss';
 
 const Main: React.FC = () => {
@@ -20,6 +21,9 @@ const Main: React.FC = () => {
             </Route>
             <Route element={<ProtectedRoute />}>
               <Route path="/profile/:repo" element={<UserProfile />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path="/account" element={<Account />} />
             </Route>
           </Routes>
         </div>
