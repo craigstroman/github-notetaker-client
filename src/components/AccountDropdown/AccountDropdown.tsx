@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGear, faUser, faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
+import { Logout } from '../Logout/Logout';
 import axios from 'axios';
 import './AccountDropdown.scss';
 
@@ -67,7 +68,7 @@ export const AccountDropdown: React.FC = () => {
           <li>
             <button type="button" onClick={handleLogout}>
               <FontAwesomeIcon icon={faRightFromBracket} />
-              Logout
+              <Logout />
             </button>
           </li>
         </ul>
