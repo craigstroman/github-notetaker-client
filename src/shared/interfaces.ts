@@ -71,3 +71,8 @@ export interface iEditNoteProps {
   onNoteUpdated: (note: iNotes) => void;
   onCancel: () => void;
 }
+
+export interface iAccount {
+  firstName: string;
+  lastName: string;
+}
