@@ -4,16 +4,19 @@
   width: 100%;
   justify-self: start;
   text-align: left;
-  h1 {
-    grid-column: 2;
-    text-align: center;
-    grid-row: 1;
-    margin: 0;
-    a {
-      color: #000;
+  .title {
+    h1 {
+      grid-column: 2;
+      text-align: center;
+      grid-row: 1;
+      margin: 0;
+      a {
+        color: #000;
+      }
     }
   }
-  .right-text {
+
+  .header-account {
     grid-column: 3;
     justify-self: end;
     margin-right: 1.5rem;
