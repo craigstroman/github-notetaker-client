@@ -1,0 +1,64 @@
+.account-dropdown {
+  position: relative;
+  display: inline-flex;
+
+  &-toggle {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 8px;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: rotate(30deg);
+    }
+  }
+
+  &-menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    min-width: 170px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    margin: 0;
+    padding: 5px 0;
+    z-index: 1000;
+
+    li {
+      margin: 0;
+      padding: 0;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid #eee;
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 16px;
+        background: transparent;
+        border: none;
+        text-align: left;
+        font-size: 14px;
+        color: #333;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #f5f5f5;
+        }
+
+        svg {
+          width: 16px;
+        }
+      }
+    }
+  }
+}
