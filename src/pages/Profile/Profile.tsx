@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Logout } from '../../components/Logout/Logout';
 import { SearchGitHub } from '../../components/search-github/SearchGitHub';
 import { ReposWithNotes } from '../../components/notes/ReposWithNotes/ReposWithNotes';
 import { iProfile } from '../../shared/interfaces';
@@ -85,9 +84,6 @@ export const Profile: React.FC = () => {
       </div>
       <div className="profile-content">
         <SearchGitHub />
-      </div>
-      <div className="profile-content">
-        <Logout />
       </div>
     </div>
   );
