@@ -73,6 +73,8 @@ export interface iEditNoteProps {
 }
 
 export interface iAccount {
-  firstName: string;
-  lastName: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  profile_picture: string;
 }
