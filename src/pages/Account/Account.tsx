@@ -5,15 +5,14 @@ import { iAccount } from '../../shared/interfaces';
 import { Header } from '../../components/Header/Header';
 import './Account.scss';
 
-// TODO: Continue work on the account page and allow a user to change their first name, last name, and email address locally only to the app and don't update their OAuth information
-// TODO: Separate the first name and last name into separate columns in the user table.
-
 const API_URL = process.env.API_URL;
 
 export const Account: React.FC = () => {
   const [account, setAccount] = useState<iAccount>({
-    firstName: '',
-    lastName: '',
+    first_name: '',
+    last_name: '',
+    email: '',
+    profile_picture: '',
   });
 
   const [loading, setLoading] = useState(true);
@@ -23,13 +22,15 @@ export const Account: React.FC = () => {
   useEffect(() => {
     const getAccount = async () => {
       try {
-        const response = await axios.get(`${API_URL}/account`, {
+        const response = await axios.get(`${API_URL}/api/account`, {
           withCredentials: true,
         });
 
         setAccount({
-          firstName: response.data.firstName ?? '',
-          lastName: response.data.lastName ?? '',
+          first_name: response.data[0].first_name ?? '',
+          last_name: response.data[0].last_name ?? '',
+          email: response.data[0].email ?? '',
+          profile_picture: response.data[0].profile_picture ?? '',
         });
       } catch (error) {
         setError('Unable to retrieve account information.');
@@ -45,8 +46,10 @@ export const Account: React.FC = () => {
     setSuccess('');
     setError('');
 
+    console.log('values: ', values);
+
     try {
-      const response = await axios.patch(`${API_URL}/account`, values, {
+      const response = await axios.patch(`${API_URL}/api/account/update`, values, {
         withCredentials: true,
       });
 
@@ -79,12 +82,12 @@ export const Account: React.FC = () => {
             validate={(values) => {
               const errors: Partial<iAccount> = {};
 
-              if (!values.firstName.trim()) {
-                errors.firstName = 'First name is required.';
+              if (!values.first_name.trim()) {
+                errors.first_name = 'First name is required.';
               }
 
-              if (!values.lastName.trim()) {
-                errors.lastName = 'Last name is required.';
+              if (!values.last_name.trim()) {
+                errors.last_name = 'Last name is required.';
               }
 
               return errors;
@@ -96,12 +99,12 @@ export const Account: React.FC = () => {
                 <h2>Personal Information</h2>
 
                 <div className="form-group">
-                  <label htmlFor="firstName">First Name</label>
+                  <label htmlFor="firstName">First Name:</label>
 
                   <Field
                     type="text"
-                    id="firstName"
-                    name="firstName"
+                    id="first_name"
+                    name="first_name"
                     autoComplete="given-name"
                     disabled={isSubmitting}
                     className="form-control"
@@ -111,18 +114,48 @@ export const Account: React.FC = () => {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="lastName">Last Name</label>
+                  <label htmlFor="lastName">Last Name:</label>
 
                   <Field
                     type="text"
-                    id="lastName"
-                    name="lastName"
+                    id="last_name"
+                    name="last_name"
                     autoComplete="family-name"
                     disabled={isSubmitting}
                     className="form-control"
                   />
 
                   <ErrorMessage name="lastName" component="div" className="field-error" />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="lastName">Email:</label>
+
+                  <Field
+                    type="email"
+                    id="email"
+                    name="email"
+                    autoComplete="email"
+                    disabled={isSubmitting}
+                    className="form-control"
+                  />
+
+                  <ErrorMessage name="email" component="div" className="field-error" />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="lastName">Profile Picture:</label>
+
+                  <Field
+                    type="text"
+                    id="profile_picture"
+                    name="profile_picture"
+                    autoComplete="profile_picture"
+                    disabled={isSubmitting}
+                    className="form-control"
+                  />
+
+                  <ErrorMessage name="profile_picture" component="div" className="field-error" />
                 </div>
 
                 <button
