@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import { iAccount } from '../../shared/interfaces';
@@ -8,6 +9,7 @@ import './Account.scss';
 const API_URL = process.env.API_URL;
 
 export const Account: React.FC = () => {
+  const navigate = useNavigate();
   const [account, setAccount] = useState<iAccount>({
     first_name: '',
     last_name: '',
@@ -46,8 +48,6 @@ export const Account: React.FC = () => {
     setSuccess('');
     setError('');
 
-    console.log('values: ', values);
-
     try {
       const response = await axios.patch(`${API_URL}/api/account/update`, values, {
         withCredentials: true,
@@ -56,7 +56,29 @@ export const Account: React.FC = () => {
       setAccount(response.data);
       setSuccess('Account information updated successfully.');
     } catch (error) {
+      console.log('error: ', error);
       setError('Unable to update account information.');
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    setSuccess('');
+    setError('');
+
+    try {
+      const response = await axios.get(`${API_URL}/api/account/delete`, {
+        withCredentials: true,
+      });
+
+      setAccount(response.data);
+      setSuccess('Account deleted successfully.');
+
+      localStorage.clear();
+
+      navigate('/login', { replace: true });
+    } catch (error) {
+      console.log('error: ', error);
+      setError('Unable to delete account.');
     }
   };
 
@@ -169,6 +191,17 @@ export const Account: React.FC = () => {
             )}
           </Formik>
         )}
+        <div className="delete-account">
+          <span className="danger-zone-text">Danger Zone</span>
+          <br />
+          Delete account Permanently delete your account and all associated notes. You can restore your
+          account if you delete it.
+          <div className="delete-account-button">
+            <button type="button" className="btn danger-button" onClick={handleDeleteAccount}>
+              Delete account
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
