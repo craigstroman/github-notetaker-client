@@ -1,1 +1,17 @@
 @import '../../shared/scss/forms';
+
+.delete-account {
+  margin-top: 1.5rem;
+  .danger-zone-text {
+    color: #f00;
+    font-weight: bold;
+  }
+  .delete-account-button {
+    margin-top: 1.5rem;
+    .danger-button {
+      background-color: #fff;
+      border: #f00 2px solid;
+      color: #f00;
+    }
+  }
+}
