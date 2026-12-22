@@ -16,7 +16,7 @@ export const EditNotes: React.FC<iEditNoteProps> = ({ note, onNoteUpdated, onCan
     setIsSaving(true);
 
     try {
-      const response = await axios.put<iNotes>(
+      const response = await axios.patch<iNotes>(
         `${API_URL}/api/notes/editNote/${note.id}`,
         { text: text.trim() },
         { withCredentials: true },
