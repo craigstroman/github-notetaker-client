@@ -10,7 +10,13 @@ export const ProtectedRoute = () => {
 
     const checkAuth = async () => {
       try {
-        const response = await axios.get('http://localhost:42222/api/is-logged-in', {
+        const nodeEnv = process.env.NODE_ENV;
+        const isLoggedInURL =
+          nodeEnv === 'production'
+            ? 'https://github-notetaker.craigstroman.com/api/is-logged-in'
+            : 'http://localhost:42222/api/is-logged-in';
+
+        const response = await axios.get(isLoggedInURL, {
           withCredentials: true,
         });
 
